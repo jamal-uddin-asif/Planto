@@ -1,26 +1,79 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Base & Surfaces */
+  --background: #1b2316;
+  --surface: #232d1d;
+  --surface-elevated: #2c3824;
+  --surface-hover: #34422b;
+
+  /* Text & Icons */
+  --text: #ffffff;
+  --text-muted: #b5c0ae;
+  --text-subtle: #7f8c77;
+  --text-inverse: #141a10;
+
+  /* Borders & Dividers */
+  --border: #33402b;
+  --border-subtle: #263020;
+  --ring: #84cc16;
+
+  /* Brand & Accents */
+  --primary: #84cc16;
+  --primary-hover: #9be028;
+  --primary-foreground: #141a10;
+  --secondary: #3b4d30;
+  --secondary-hover: #475c3a;
+  --secondary-foreground: #ffffff;
+  --accent: #a3e635;
+  --accent-foreground: #141a10;
+
+  /* Semantic States */
+  --success: #22c55e;
+  --success-foreground: #0d1f14;
+  --warning: #eab308;
+  --warning-foreground: #1f1905;
+  --error: #ef4444;
+  --error-foreground: #ffffff;
+  --info: #38bdf8;
+  --info-foreground: #081c26;
 }
 
 @theme inline {
+  /* Base & Surfaces */
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-hover: var(--surface-hover);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+  /* Text & Icons */
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+  --color-text-inverse: var(--text-inverse);
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Borders & Dividers */
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-ring: var(--ring);
+
+  /* Brand & Accents */
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  /* Semantic States */
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-error: var(--error);
+  --color-error-foreground: var(--error-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
 }
