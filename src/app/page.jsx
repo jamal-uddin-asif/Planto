@@ -14,7 +14,7 @@ export default function Home() {
           <section>
             <TrandyPlants />
           </section>
-          {/* bg section  */}
+          bg section 
           <div className="absolute inset-0 -z-10  border-red-500  ">
             <Image
               src={"/assets/bg-image.png"}
