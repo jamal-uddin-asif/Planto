@@ -1,11 +1,11 @@
 "use client";
-import React, { useState } from "react";
 import Container from "./Container";
-import Link from "next/link";
 import Image from "next/image";
 import { HiOutlineMenuAlt3 } from "react-icons/hi";
 import { usePathname, useRouter } from "next/navigation";
 import Navlink from "../buttons/Navlink";
+import { useState } from "react";
+import { MdRestaurantMenu } from "react-icons/md";
 
 const nestedRoute = [
   "Plant types",
@@ -17,13 +17,7 @@ const nestedRoute = [
 const Header = () => {
   const router = useRouter();
   const pathname = usePathname();
-
-  const activeRoute = nestedRoute.some((route) => {
-    // console.log(route.trim().split(""));
-    return;
-  });
-
-  console.log({ activeRoute });
+  const [isOpen, setIsOpen] = useState(false);
 
   const handleChange = (e) => {
     e.preventDefault();
@@ -37,9 +31,11 @@ const Header = () => {
   };
   const links = (
     <>
-      <li className="flex justify-around gap-4">
+      <li className="">
         <Navlink href={"/"}>Home</Navlink>
+      </li>
 
+      <li>
         <select
           onChange={handleChange}
           value={pathname.slice(1)}
@@ -58,13 +54,24 @@ const Header = () => {
             </option>
           ))}
         </select>
+      </li>
+      <li>
         <Navlink href={"/more"}>More</Navlink>
+      </li>
+      <li>
         <Navlink href={"/contact"}>Contact</Navlink>
       </li>
     </>
   );
+
+  const handleSidebar = () => {
+    setIsOpen(!isOpen);
+  };
+
+  console.log({ isOpen });
+
   return (
-    <div className="bg-background   py-6 text-text">
+    <div className="relative bg-background   py-6 text-text">
       <Container>
         <div className="flex justify-between items-center">
           {/* start  */}
@@ -80,7 +87,7 @@ const Header = () => {
           </div>
           {/* middle */}
           <div className="md:block hidden">
-            <ul>{links}</ul>
+            <ul className="flex justify-around gap-4">{links}</ul>
           </div>
           {/* end */}
           <div className="flex gap-6 ">
@@ -91,7 +98,25 @@ const Header = () => {
               src={"/assets/search-icon.png"}
             />
             <Image width={"20"} height={"20"} alt="" src={"/assets/bag1.png"} />
-            <HiOutlineMenuAlt3 />
+
+            <button className="md:hidden" onClick={handleSidebar}>
+              <HiOutlineMenuAlt3 />
+            </button>
+
+          {/* mobile nav  */}
+            <div
+              className={`${isOpen ? "translate-x-0" : "translate-x-full"} transition-all z-100  fixed  top-0 right-0 bg-secondary  p-2 rounded-sm h-screen w-screen`}
+            >
+              <div className="flex justify-end p-2">
+                <span
+                  onClick={() => setIsOpen(!isOpen)}
+                  className="hover:bg-surface-hover rounded-full p-1"
+                >
+                  <MdRestaurantMenu size={30} color="red" />
+                </span>
+              </div>
+              <ul className="*:p-2 *:hover:bg-surface-hover">{links}</ul>
+            </div>
           </div>
         </div>
       </Container>
