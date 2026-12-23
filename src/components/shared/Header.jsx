@@ -57,18 +57,6 @@ const Header = () => {
               {route}
             </option>
           ))}
-          {/* <option className="text-text-muted" value="" disabled>
-            Plant types
-          </option>
-          <option className="text-text-muted" value="indoor">
-            Indoor Plants
-          </option>
-          <option className="text-text-muted" value="outdoor">
-            Outdoor Plants
-          </option>
-          <option className="text-text-muted" value="succulents">
-            Succulents
-          </option> */}
         </select>
         <Navlink href={"/more"}>More</Navlink>
         <Navlink href={"/contact"}>Contact</Navlink>
@@ -81,7 +69,13 @@ const Header = () => {
         <div className="flex justify-between items-center">
           {/* start  */}
           <div className="flex items-center">
-            <img className="h-10" src={"/assets/nav-flant.png"} alt="plant" />
+            <Image
+              width={10}
+              height={10}
+              className="h-10 w-10"
+              src={"/assets/nav-flant.png"}
+              alt="plant"
+            />
             <p className="text-xl font-bold">Planto.</p>
           </div>
           {/* middle */}

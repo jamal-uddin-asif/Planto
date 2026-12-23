@@ -9,18 +9,18 @@ const Banner = () => {
     <div className="grid grid-cols-12  grid-rows-6 text-text z-10 ">
       {/* left  */}
       <div
-        className="p-4  col-span-full sm:col-span-8 space-y-3  
+        className="p-4  col-span-full sm:col-span-7 md:col-span-8  space-y-3  
      "
       >
-        <h1 className="text-8xl font-semibold opacity-75">Breath Natureal </h1>
-        <p className="font-medium opacity-75">
+        <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl  font-semibold opacity-75">Breath Natureal </h1>
+        <p className="font-medium text-sm sm:text-md opacity-75">
           Lorem, ipsum dolor sit amet consectetur adipisicing elit. Pariatur
           quibusdam possimus perspiciatis odio eligendi. Magni harum eius quod,
           cum corrupti consequatur, quia iusto
         </p>
         {/* buttons  */}
         <div className="flex  gap-6 items-center">
-          <Button label={"Explare"} type={"button"} variant={"opacity-75"} />
+          <Button label={"Explore"} type={"button"} variant={"opacity-75"} />
           <div className="flex items-center gap-2">
             <div className="border p-2 rounded-full flex justify-center ">
               <Image
@@ -47,7 +47,9 @@ const Banner = () => {
               />
             </div>
             <div>
-              <h2 className=""><small>alena Patel</small></h2>
+              <h2 className="">
+                <small>alena Patel</small>
+              </h2>
               <ul className="flex gap-2 items-center text-sm">
                 {[...Array(5).keys()].map((key) => (
                   <li key={key}>
@@ -65,7 +67,7 @@ const Banner = () => {
         </div>
       </div>
       {/* fight  */}
-      <div className="p-4  col-span-full sm:col-span-4 ">
+      <div className="p-4  col-span-full sm:col-span-5 md:col-span-4  ">
         <div
           className="relative 
         
@@ -78,7 +80,7 @@ const Banner = () => {
               src={"/assets/Full-er-top.png"}
               width={300}
               height={300}
-              className="absolute rounded-full -top-18 right-3 z-100 w-100 h-100 "
+              className="absolute rounded-full -top-18  left-1/2 -translate-x-1/2 z-100  "
             />
             {/* <div className="absolute w-[80%] -top-6 rounded-b-full p-1 border-b-2 border-red-500 ">lsfjls;d</div> */}
           </div>
